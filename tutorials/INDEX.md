@@ -1610,6 +1610,17 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **File:** tutorials/channels.md
 - **Related:** Working With Patches (`working-with-patches.md`), Managing Projects (`managing-projects.md`) — share `mari-texturing`, `udim`. Projectors (`projectors.md`) — batch project/unproject iterates channels.
 
+
+### Elevate Your Renders in Post | Nuke Compositing Full Workshop
+- **Source:** YouTube
+- **URL:** https://www.youtube.com/watch?v=ETV1VTV0vNg
+- **Author:** LevelUp+ VFX
+- **App:** [PENDING]
+- **Version:** [PENDING]
+- **Tags:** [PENDING]
+- **Summary:** [PENDING EXTRACTION]
+- **File:** tutorials/elevate-your-renders-in-post-nuke-compositing-full-workshop.md
+
 ---
 
 ## Tag Reference
