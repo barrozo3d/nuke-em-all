@@ -1621,6 +1621,17 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Summary:** [PENDING EXTRACTION]
 - **File:** tutorials/elevate-your-renders-in-post-nuke-compositing-full-workshop.md
 
+
+### NUKE 03 --  How to Rebuild a Beauty Pass 02
+- **Source:** YouTube
+- **URL:** https://www.youtube.com/watch?v=uY0lGB55f-8
+- **Author:** Fiesta VFX
+- **App:** [PENDING]
+- **Version:** [PENDING]
+- **Tags:** [PENDING]
+- **Summary:** [PENDING EXTRACTION]
+- **File:** tutorials/nuke-03----how-to-rebuild-a-beauty-pass-02.md
+
 ---
 
 ## Tag Reference
