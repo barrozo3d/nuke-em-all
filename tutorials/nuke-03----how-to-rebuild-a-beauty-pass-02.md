@@ -113,11 +113,11 @@ Frames captured — see "Captured Frames" section below.
 "Plus–minus" (subtract and add back): take the beauty, `Merge` **minus** one AOV out of it, correct that AOV, then `Merge` **plus** it back in. Only the passes being changed are broken out; the rest stays inside the untouched beauty.
 
 ### Summary
-The author's preferred alternative to breaking out every pass. For each AOV to edit, a `Shuffle` pulls it from the stream, a `Merge (minus)` removes it from the beauty (A = pass, B = beauty), and a `Merge (plus)` adds the corrected pass back. With no correction the result equals the original exactly. Each edit sits in its own labelled `Backdrop` and the edits are chained one after another down the main stream (spec first, then SSS). The video stresses operand order: plus is commutative, minus is always A − B as the frame wires show (pass into A, beauty into B, output = beauty without the pass).
+The author's preferred alternative to breaking out every pass. For each AOV to edit, a `Shuffle` pulls it from the stream, a `Merge (minus)` removes it from the beauty (A = beauty, B = pass; Nuke's minus is A − B), and a `Merge (plus)` adds the corrected pass back. With no correction the result equals the original exactly. Each edit sits in its own labelled `Backdrop` and the edits are chained one after another down the main stream (spec first, then SSS). The video stresses operand order: plus is commutative, minus is always A − B, so the beauty goes into A and the pass into B (output = beauty without the pass).
 
 ### Key Steps
 1. From the Read, branch a `Shuffle` (Input Layer `specular` → rgba). The EXR has `rgba, diffuse, direct, indirect, specular, emission, transmission, sss` [frame_000, frame_001].
-2. Add a `Merge2` with operation `minus`: A = the specular Shuffle, B = the beauty stream. The viewer shows the beauty without specular (sphere and spring lose their highlights) [frame_001].
+2. Add a `Merge2` with operation `minus`: A = the beauty stream (straight down from the Dot), B = the specular Shuffle; minus is A − B. The viewer shows the beauty without specular (sphere and spring lose their highlights) [frame_001].
 3. Below it, a second `Merge2` with operation `plus`: B = the minus result, A = the specular pass. The image matches the original again [frame_002].
 4. Insert corrections between the Shuffle and the plus. Here a `Glow` (tolerance ≈0.155, brightness 1, size 15 from the panel) so only the brightest highlights glow [frame_003].
 5. Wrap the group in a `Backdrop` labelled `SPEC` (font size raised) [frame_004].
@@ -125,11 +125,11 @@ The author's preferred alternative to breaking out every pass. For each AOV to e
 7. Merge `plus` the SSS back [frame_006].
 8. `Grade` on the SSS between Shuffle and plus: multiply 0.6, later 2.38 to brighten it [frame_007, frame_008].
 9. Second `Backdrop` labelled `SSS`; the two groups stack in sequence on the trunk [frame_008].
-10. Rule given: plus is order-free, but minus must be pass (A) out of beauty (B). Swapping the inputs gives the wrong result [no frame: narration 5:15–5:47].
+10. Rule given: plus is order-free, but minus is always A − B, so the beauty goes into A and the pass into B (wiring shown in frame_001). Swapping the inputs gives the wrong result [no frame: narration 5:15–5:47].
 
 ### Nodes / Tools / Settings
 - `Shuffle` (Input Layer specular / sss) [frame_001, frame_005]
-- `Merge2` operation `minus` (A = pass, B = beauty) [frame_001]; `Merge2` operation `plus` [frame_002, frame_006]
+- `Merge2` operation `minus` (A = beauty, B = pass; A − B) [frame_001]; `Merge2` operation `plus` [frame_002, frame_006]
 - `Glow`: tolerance ≈0.155, brightness 1, size 15 [frame_003]
 - `Grade` multiply 0.6 → 2.38 on SSS [frame_007, frame_008]
 - `Backdrop` per edited pass (labels SPEC, SSS) [frame_004, frame_008]

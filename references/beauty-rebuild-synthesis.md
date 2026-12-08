@@ -23,7 +23,7 @@ version_basis: "methods are renderer/version independent; Karma names from Houdi
 | # | Method | Maths | Gives you | Source |
 |---|---|---|---|---|
 | A | **Additive rebuild** | Shuffle every light AOV, chain `Merge plus` | each light component gradeable alone | Fiesta 02 (frames show `over`, which only works because AOVs have no alpha), VFX Showdown "PLUS", Intro to Nuke for 3D Artists |
-| B | **Subtractive (plus–minus)** | beauty `minus` pass (A = pass, B = beauty), correct, `plus` back | touch only the passes you edit; untouched light stays inside the original beauty, so nothing is lost | Fiesta 03 |
+| B | **Subtractive (plus–minus)** | `Merge minus` = A − B: beauty into A, pass into B, correct, `plus` back | touch only the passes you edit; untouched light stays inside the original beauty, so nothing is lost | Fiesta 03 |
 | C | **Light × colour (plus-multiply)** | (direct + indirect) × colour, then plus the components | light and surface colour separate: hue-shift the colour without changing the lighting, grade the light without changing the colour | VFX Showdown "PLUS_Multiplay" (Redshift Raw × Filter), Elevate (Blender Direct/Indirect/Color) |
 | D | **Divide-multiply** | lighting ÷ colour = raw light, then × colour | method C when the renderer has no raw pass | VFX Showdown "PLUS_Divide_Multiplay" |
 | E | **Light groups** | the same components split per light (LPE tag) | relight per lamp in comp | Karma "Split per LPE Tag" (houdini-wand wk8-10); per-light passes in Intro to Nuke for 3D Artists |
@@ -34,7 +34,7 @@ version_basis: "methods are renderer/version independent; Karma names from Houdi
 ## 2. Rules every source agrees on
 
 1. **Always `plus`** to add light passes. Not over, not screen (VFX Showdown; Intro to Nuke for 3D Artists).
-2. **`minus` is ordered:** pass into A, beauty into B (Fiesta 03).
+2. **`minus` is ordered:** Nuke's minus is A − B, so the beauty goes into A and the pass into B (Fiesta 03, frame_001). `from` is the reverse, B − A (VFX Showdown uses it for the leftover).
 3. **Check the rebuild against the beauty before grading anything.** Flip viewer inputs (Fiesta 02); compare 1:1 (VFX Showdown).
 4. **Leftover:** if the passes don't add up, sum all raw passes *before any correction*, `from` the beauty, plus the difference into the corrected rebuild. Treat it as a safety net: the fix is to render the right passes (VFX Showdown).
 5. **Order sets what a correction affects.** A depth-masked darkening placed before the glossy plus darkens the surfaces but keeps their reflections (Elevate).

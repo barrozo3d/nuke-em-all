@@ -1629,7 +1629,7 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **App:** Nuke
 - **Version:** not specified
 - **Tags:** compositing, aovs, merge, channels, grading, beginner
-- **Summary:** Plus-minus rebuild: Merge minus one AOV out of the beauty (A = pass, B = beauty), correct it, Merge plus it back. Only the edited passes are broken out, each in its own backdrop, chained down the trunk.
+- **Summary:** Plus-minus rebuild: Merge minus (A = beauty, B = pass; A - B) takes one AOV out of the beauty, correct the pass, Merge plus it back. Only the edited passes are broken out, each in its own backdrop, chained down the trunk.
 - **File:** tutorials/nuke-03----how-to-rebuild-a-beauty-pass-02.md
 
 
