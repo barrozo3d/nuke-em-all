@@ -1654,6 +1654,17 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Summary:** [PENDING EXTRACTION]
 - **File:** tutorials/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh.md
 
+
+### Intro to Deep Compositing - Full CG Deep Workflow in Nuke #nuke #compositing #deep #houdini
+- **Source:** YouTube
+- **URL:** https://www.youtube.com/watch?v=n04QrSqhTZo
+- **Author:** VFX SHOWDOWN
+- **App:** [PENDING]
+- **Version:** [PENDING]
+- **Tags:** [PENDING]
+- **Summary:** [PENDING EXTRACTION]
+- **File:** tutorials/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-.md
+
 ---
 
 ## Tag Reference
