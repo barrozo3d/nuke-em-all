@@ -4,14 +4,16 @@ source: YouTube
 url: https://www.youtube.com/watch?v=st2i80rzoWY
 author: VFX SHOWDOWN
 ingested: 2026-12-08
-app: "[PENDING]"
-version: "[PENDING]"
-tags: []
-extraction_status: needs-review
+app: "NukeX"
+version: "not specified"
+tags: [compositing, aovs, merge, channels, grading, intermediate]
+extraction_status: complete
 frames_dir: tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/
-frame_count: 0
-frame_status: pending-selection
+frame_count: 24
+frame_status: complete
 uncertainty_frames: []
+grounding: key-steps-anchored (18/18 steps, 2026-12-08)
+frame_selection: explicit-timestamps (supplied to select_frames.py; NOT evidence that the frames were read -- see `grounding:`)
 ---
 
 # How to do CG Shader/Beauty Rebuild in Nuke | AOVs | Nuke Guide #nuke #compositing #cg #shaders
@@ -33,12 +35,7 @@ _Auto-generated at ingest/frame-capture time — explains why `extraction_status
 
 ---
 
-Frames are not captured yet. Read the timestamped transcript below, pick moments
-that actually show a technique/result worth a still (not blind percentages —
-even within a named chapter, verify the real moment against its timestamps), then run:
-  python select_frames.py how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh <ts1> <ts2> ...
-(seconds or mm:ss). This appends a "Captured Frames" section and updates the
-frontmatter before you write the Structured Notes below.
+Frames captured — see "Captured Frames" section below.
 
 
 ### Intro [0:00]
@@ -448,30 +445,83 @@ frontmatter before you write the Structured Notes below.
 
 ---
 
+## Captured Frames
+
+- [0:28] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_000.jpg — three rebuild trees
+- [2:20] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_001.jpg — layer contactsheet redshift
+- [2:50] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_002.jpg — layer list raw filter
+- [3:50] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_003.jpg — plus only tree
+- [4:15] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_004.jpg — plus only vs beauty
+- [5:18] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_005.jpg — grade on diffuse lighting shifts both
+- [6:20] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_006.jpg — diffuse filter view
+- [6:42] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_007.jpg — diffuse lighting raw view
+- [7:05] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_008.jpg — multiply tree
+- [7:46] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_009.jpg — hue shift car colour
+- [8:40] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_010.jpg — gi raw x diffuse filter
+- [9:08] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_011.jpg — final plus merges
+- [9:30] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_012.jpg — reflection filter x raw
+- [10:22] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_013.jpg — plus multiply vs beauty
+- [11:20] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_014.jpg — divide multiply tree
+- [12:12] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_015.jpg — gi divide filter
+- [13:12] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_016.jpg — broken out dots
+- [14:10] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_017.jpg — specular from diffuse
+- [15:40] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_018.jpg — negative values after grade
+- [16:08] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_019.jpg — divide tree vs beauty
+- [18:45] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_020.jpg — city scene passes
+- [19:16] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_021.jpg — rainbow plus all raw
+- [19:38] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_022.jpg — from leftover
+- [19:58] tutorials/frames/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh/frame_023.jpg — leftover matches
+
+---
+
 ## Structured Notes
 
 ### Core Technique
-[PENDING EXTRACTION]
+Three levels of CG shader (beauty) rebuild from Redshift AOVs, each giving more control: **PLUS** (add the combined lighting passes), **PLUS_Multiplay** (lighting raw × filter/colour, then plus), and **PLUS_Divide_Multiplay** (rebuild the raw pass yourself with lighting ÷ colour, then × colour, then plus). The video also shows how to find and add back what the passes miss (sum all raw passes, `from` the beauty, add the leftover).
 
 ### Summary
-[PENDING EXTRACTION]
+On a Redshift Ferrari render the author builds three side-by-side rebuild trees (backdrops `PLUS`, `PLUS_Multiplay`, `PLUS_Divide_Multiplay`; spelling as on screen) and shows each matches the beauty pixel for pixel. Plus-only is quick but a grade on DiffuseLighting changes light and car colour together. Multiplying DiffuseLightingRaw (light only, white car) by DiffuseFilter (colour/texture only) separates them, so a `HueShift` on the filter recolours the car without touching the light, and a `Grade` on the raw changes only the light. When a renderer gives no raw pass, divide the lighting pass by the filter to make one. Specular had no filter pass. An experimental `from` against DiffuseLighting gave negative values under a grade, so the author called it "not going to work". The final section, a city scene, shows the practical side: per-pass masked grades (luminance `Keyer`, Object_ID AOV) and a leftover fix: plus every raw pass, take that `from` the beauty to see what is missing, and plus the difference so the rebuild matches 1:1. The author warns to avoid relying on it. Rationale: matching CG to a plate needs per-component control, and re-rendering for every small change is too slow.
 
 ### Key Steps
-[PENDING EXTRACTION]
+1. Overview: three rebuild trees side by side. On screen: `PLUS_Divide_Multiplay` backdrop and its tree [frame_000].
+2. Check the AOVs with a layer contact sheet. Redshift layers: rgba, DiffuseLighting, SpecularLighting, RefractionsFilter, Refractions, ReflectionsFilter, Reflections, DiffuseFilter, GI, RefractionsRaw, ReflectionsRaw, GIRaw, DiffuseLightingRaw, AO, Depth, N, P, PuzzleMatte…PuzzleMatte_4, Shadows [frame_001, frame_002].
+3. **PLUS tree**: Shuffle the combined passes (GI, DiffuseLighting, Reflections, SpecularLighting, Refractions) and chain `Merge (plus)`. Always plus, never screen [frame_003, frame_004].
+4. The plus-only limit: a `Grade` on DiffuseLighting changes the car colour and the light together (red goes dark/desaturated) [frame_005].
+5. **PLUS_Multiplay**: DiffuseFilter = surface colour/texture only, no light or shadow (the ground plate shows in it) [frame_006]. DiffuseLightingRaw = light and shadow only, car white [frame_007].
+6. `Merge (multiply)` DiffuseLightingRaw × DiffuseFilter (bbox union) gives DiffuseLighting again [frame_006, frame_008].
+7. Separate control: `HueShift` on DiffuseFilter turns the car green while lighting and shadows stay the same [frame_009].
+8. Same for GI: GIRaw × DiffuseFilter = GI, then plus. Every branch ends in a plus into the trunk [frame_010, frame_011].
+9. Reflections: ReflectionsRaw × ReflectionsFilter = Reflections (subtle on this car, but "mathematically correct") [frame_012].
+10. SpecularLighting has no filter/raw, so it is plussed as is. The PLUS_Multiplay result matches the beauty 1:1 [frame_013].
+11. **PLUS_Divide_Multiplay** (when the renderer gives no raw pass): `Merge (divide)` DiffuseLighting ÷ DiffuseFilter = a reconstructed lighting raw, then `Merge (multiply)` by DiffuseFilter again [frame_014].
+12. Same for GI ÷ DiffuseFilter and for Reflections ÷ ReflectionsFilter; dots break the tree so each raw and each colour can be graded separately [frame_015, frame_016].
+13. Experiment: `Merge (from)` DiffuseLighting against SpecularLighting to strip colour from the specular, then plus [frame_017]. A Grade there pushes the result negative, so the author drops it ("this thing is not going to work… we need proper passes") [frame_018].
+14. The PLUS_Divide_Multiplay result matches the beauty [frame_019].
+15. Practical city scene: per-pass correction stack on `diffuse_direct`: `Keyer (luminance key)` as a mask for a Grade, `Shuffle` of `Object_ID_AOV` → `HSVTool` (alpha) → `Merge (mask)` → `FilterErode` (alpha) as masks for further Grades/Saturation [frame_020].
+16. Leftover fix: the passes don't add up to the beauty (some missing). Plus **all raw passes from the top, before any correction** (the "rainbow" of wires) [frame_021].
+17. `Merge (from)` that sum against the beauty gives the leftover (here small specks) [frame_022].
+18. Plus the leftover into the corrected rebuild; it now matches the beauty 1:1. The author warns it "sometime will give you some weird result… try to avoid" and render the right passes instead [frame_023].
 
 ### Nodes / Tools / Settings
-[PENDING EXTRACTION]
+- Redshift AOVs: DiffuseLighting, DiffuseLightingRaw, DiffuseFilter, GI, GIRaw, Reflections, ReflectionsRaw, ReflectionsFilter, Refractions, RefractionsRaw, RefractionsFilter, SpecularLighting, AO, Depth, N, P, PuzzleMatte(_1…_4), Shadows [frame_001, frame_002]
+- `Shuffle` per pass; `Merge2` operations used: `plus`, `multiply` (bbox union), `divide`, `from`, `mask` [frame_003–frame_020]
+- Per-pass edits: `Grade` [frame_005, frame_018], `HueShift` [frame_009], `Keyer` (luminance key), `HSVTool`, `FilterErode`, `Saturation` as masked corrections [frame_020]
+- Backdrop names on screen: `PLUS`, `PLUS_Multiplay`, `PLUS_Divide_Multiplay` [frame_000, frame_004, frame_013, frame_019]
+- Viewer in `sRGB (ACES)` (ACES colour management) [frame_003]
 
 ### Difficulty
-[PENDING EXTRACTION]
+Intermediate
 
 ### Foundry App & Version
-[PENDING EXTRACTION]
+NukeX (title bar). Version not shown. Viewer process sRGB (ACES).
 
 ### Tags
-[PENDING EXTRACTION]
+compositing, aovs, merge, channels, grading, intermediate
 
 ---
 
 ## Related Tutorials
-[PENDING EXTRACTION]
+- NUKE 02 / NUKE 03 -- How to Rebuild a Beauty Pass (`nuke-02----how-to-rebuild-a-beauty-pass.md`, `nuke-03----how-to-rebuild-a-beauty-pass-02.md`): the beginner break-out and plus–minus methods; this video explains why plus (not over) and adds the multiply/divide levels.
+- Elevate Your Renders in Post (`elevate-your-renders-in-post-nuke-compositing-full-workshop.md`): the same plus-multiply idea with Blender/Cycles naming ((direct + indirect) × color); its author credits VFX Showdown.
+- Intro to Deep Compositing (`intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-.md`): same author; a CG rebuild per layer before turning each layer deep.
+- How to use NUKE to Composite Blender Renders (`how-to-use-nuke-to-composite-blender-renders.md`): shares `aovs`, per-component grading.

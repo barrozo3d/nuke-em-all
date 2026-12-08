@@ -1615,10 +1615,10 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Source:** YouTube
 - **URL:** https://www.youtube.com/watch?v=ETV1VTV0vNg
 - **Author:** LevelUp+ VFX
-- **App:** [PENDING]
-- **Version:** [PENDING]
-- **Tags:** [PENDING]
-- **Summary:** [PENDING EXTRACTION]
+- **App:** Nuke
+- **Version:** not specified
+- **Tags:** compositing, aovs, merge, grading, deep-compositing, volumetrics, defocus, intermediate
+- **Summary:** Blender/Cycles environment comp: shader rebuild as (Direct + Indirect) x Color per diffuse/glossy/transmission plus Emission and Environment; depth-masked grade placed before the glossy plus to keep reflections; depth fog; deep fog cards from DeepFromDepth with DeepMerge holdout and DeepBlur; flares and luma-masked grain.
 - **File:** tutorials/elevate-your-renders-in-post-nuke-compositing-full-workshop.md
 
 
@@ -1626,10 +1626,10 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Source:** YouTube
 - **URL:** https://www.youtube.com/watch?v=uY0lGB55f-8
 - **Author:** Fiesta VFX
-- **App:** [PENDING]
-- **Version:** [PENDING]
-- **Tags:** [PENDING]
-- **Summary:** [PENDING EXTRACTION]
+- **App:** Nuke
+- **Version:** not specified
+- **Tags:** compositing, aovs, merge, channels, grading, beginner
+- **Summary:** Plus-minus rebuild: Merge minus one AOV out of the beauty (A = pass, B = beauty), correct it, Merge plus it back. Only the edited passes are broken out, each in its own backdrop, chained down the trunk.
 - **File:** tutorials/nuke-03----how-to-rebuild-a-beauty-pass-02.md
 
 
@@ -1637,10 +1637,10 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Source:** YouTube
 - **URL:** https://www.youtube.com/watch?v=6vxc61zriAQ
 - **Author:** Fiesta VFX
-- **App:** [PENDING]
-- **Version:** [PENDING]
-- **Tags:** [PENDING]
-- **Summary:** [PENDING EXTRACTION]
+- **App:** Nuke
+- **Version:** not specified
+- **Tags:** compositing, aovs, channels, merge, grading, beginner
+- **Summary:** Beginner beauty rebuild: Shuffle each AOV (diffuse, specular, transmission, SSS), recombine with a Merge chain (frames show 'over'; plus is the correct operation), compare with the original, then Glow/Grade single passes. Lists a studio minimum pass set.
 - **File:** tutorials/nuke-02----how-to-rebuild-a-beauty-pass.md
 
 
@@ -1648,10 +1648,10 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Source:** YouTube
 - **URL:** https://www.youtube.com/watch?v=st2i80rzoWY
 - **Author:** VFX SHOWDOWN
-- **App:** [PENDING]
-- **Version:** [PENDING]
-- **Tags:** [PENDING]
-- **Summary:** [PENDING EXTRACTION]
+- **App:** NukeX
+- **Version:** not specified
+- **Tags:** compositing, aovs, merge, channels, grading, intermediate
+- **Summary:** Three rebuild levels on Redshift AOVs: PLUS (combined passes), PLUS-multiply (raw lighting x filter/colour, so light and surface colour grade separately) and PLUS-divide-multiply (lighting / colour when no raw pass exists). Plus the leftover check: sum raw passes, 'from' the beauty, add the difference.
 - **File:** tutorials/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh.md
 
 
@@ -1659,10 +1659,10 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Source:** YouTube
 - **URL:** https://www.youtube.com/watch?v=n04QrSqhTZo
 - **Author:** VFX SHOWDOWN
-- **App:** [PENDING]
-- **Version:** [PENDING]
-- **Tags:** [PENDING]
-- **Summary:** [PENDING EXTRACTION]
+- **App:** NukeX
+- **Version:** not specified
+- **Tags:** compositing, deep-compositing, aovs, merge, defocus, volumetrics, advanced
+- **Summary:** Full deep CG workflow (Houdini ocean shot): per element, 2D rebuild, copy alpha, premult, precomp, DeepRecolor onto the deep EXR, DeepMerge in depth order. Remove crypto, Constant via DeepFromImage as the background, fog cards held out with DeepMerge + DeepBlur, DeepCrop and PxF_DeepDefocus.
 - **File:** tutorials/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-.md
 
 ---

@@ -4,14 +4,16 @@ source: YouTube
 url: https://www.youtube.com/watch?v=n04QrSqhTZo
 author: VFX SHOWDOWN
 ingested: 2026-12-08
-app: "[PENDING]"
-version: "[PENDING]"
-tags: []
-extraction_status: pending
+app: "NukeX"
+version: "not specified"
+tags: [compositing, deep-compositing, aovs, merge, defocus, volumetrics, advanced]
+extraction_status: complete
 frames_dir: tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/
-frame_count: 0
-frame_status: pending-selection
+frame_count: 22
+frame_status: complete
 uncertainty_frames: []
+grounding: key-steps-anchored (22/22 steps, 2026-12-08)
+frame_selection: explicit-timestamps (supplied to select_frames.py; NOT evidence that the frames were read -- see `grounding:`)
 ---
 
 # Intro to Deep Compositing - Full CG Deep Workflow in Nuke #nuke #compositing #deep #houdini
@@ -24,12 +26,7 @@ uncertainty_frames: []
 
 ## Raw Data (for Claude Code extraction)
 
-Frames are not captured yet. Read the timestamped transcript below, pick moments
-that actually show a technique/result worth a still (not blind percentages —
-even within a named chapter, verify the real moment against its timestamps), then run:
-  python select_frames.py intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep- <ts1> <ts2> ...
-(seconds or mm:ss). This appends a "Captured Frames" section and updates the
-frontmatter before you write the Structured Notes below.
+Frames captured — see "Captured Frames" section below.
 
 
 ### Intro [0:00]
@@ -495,30 +492,86 @@ frontmatter before you write the Structured Notes below.
 
 ---
 
+## Captured Frames
+
+- [2:40] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_000.jpg — deep read plus exr deeprecolor
+- [3:30] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_001.jpg — rock through water deep merge
+- [8:10] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_002.jpg — backdrops far mid near ocean
+- [9:15] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_003.jpg — cg rebuild per layer
+- [9:35] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_004.jpg — copy alpha premult precomp deeprecolor
+- [10:08] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_005.jpg — remove crypto
+- [11:30] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_006.jpg — constant deepfromimage bg
+- [12:08] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_007.jpg — ship in water holdout
+- [13:45] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_008.jpg — deep slice haze
+- [15:30] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_009.jpg — deep defocus pxf
+- [16:58] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_010.jpg — light wrap precomp
+- [21:05] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_011.jpg — saturation key glow
+- [22:40] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_012.jpg — spot flare
+- [23:55] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_013.jpg — reconstruct sun axis
+- [27:05] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_014.jpg — grain
+- [29:45] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_015.jpg — fog card deep merge
+- [31:10] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_016.jpg — deep blur fade
+- [33:45] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_017.jpg — holdout card 3d
+- [36:20] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_018.jpg — vectorscope
+- [38:00] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_019.jpg — waveform
+- [39:58] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_020.jpg — deep crop
+- [41:56] tutorials/frames/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-/frame_021.jpg — deep defocus compare
+
+---
+
 ## Structured Notes
 
 ### Core Technique
-[PENDING EXTRACTION]
+Full CG deep workflow: every render comes as a **deep EXR plus a normal 2D multi-pass EXR**. Do the CG/shader rebuild and corrections in 2D per element, copy the original alpha, premult and precomp, then `DeepRecolor` the 2D result onto its deep pass and combine all elements with `DeepMerge`, so holdouts between elements (rock in water, ship in ocean) are automatic. Deep is also used for fog/haze cards (`DeepMerge` holdout + `DeepBlur`), haze slicing, `DeepCrop` and deep defocus (`PxF_DeepDefocus`).
 
 ### Summary
-[PENDING EXTRACTION]
+VFX Showdown walks through a Houdini ocean shot (rock, splashes, three ocean layers far/mid/near, ship, sky precomp). Each element has a deep read and a colour EXR joined with DeepRecolor, then all are deep-merged in depth order. Pattern per element: CG rebuild → corrections → copy original alpha → Premult → precomp (for heavy layers) → DeepRecolor → DeepMerge. Cryptomatte is removed from the rebuild stream with `Remove` and taken from a side branch only when needed. A black `Constant` through `DeepFromImage` (depth set very high) gives the background a deep layer. Haze comes from a depth/position slice. Fog cards rendered with `ScanlineRender` are held out with `DeepMerge (holdout)` and softened with `DeepBlur`. A horizontal card held out in deep removes the haze from the sky. Finish: deep defocus (PxF_DeepDefocus, compared with DeepCrop to show no edge artefacts), light wrap, saturation-key glow, `SpotFlare` on the sun tracked with `Reconcile3D`, lens distortion, `LumaGrain`, and checks with the vectorscope/waveform. Rationale: deep makes holdouts and defocus between overlapping, semi-transparent elements (water, spray, fog) correct with no edge fringing, which 2D depth passes cannot do.
 
 ### Key Steps
-[PENDING EXTRACTION]
+1. Read each element twice: `DeepRead` (deep EXR) + `Read` (2D multi-pass EXR, scene_linear), and join them with `DeepRecolor` (inputs depth and color) [frame_000].
+2. Stack all elements down a `DeepMerge` (combine) chain; the rock correctly sits inside and behind the water with no masks [frame_001].
+3. Organise per element in backdrops: far ocean, mid ocean, near ocean, rock, ship, sky [frame_002].
+4. Per element: CG (shader) rebuild with the available passes, plus corrections such as a Blur/Grade [frame_003].
+5. Copy the original alpha back, `Premult`, precomp (a `Write`/`Read` pair behind a `Switch`), then `DeepRecolor` onto the element's `DeepRead` and `DeepMerge` [frame_004].
+6. `Remove` the Cryptomatte channels from the rebuild stream (pick crypto from a Dot branch only when a matte is needed) [frame_005].
+7. Background as deep: a black `Constant2` → `DeepFromImage2` with depth set very high so it stays behind everything (on-screen note: "just to follow the B structure") [frame_006].
+8. Result: the ship sits in the water with correct holdouts from deep [frame_007].
+9. Haze: a depth/position slice (`Depth_Slice1` gizmo, input depth_or_pos_img) → `Grade53 (alpha)` → `Blur23 (all)` as the haze matte [frame_008].
+10. Defocus from deep: `DeepRecolor` the graded 2D image back to deep (grading happened in 2D) and feed it to `PxF_DeepDefocus` (deep + mask inputs, bokeh), switchable via `Switch1` [frame_009].
+11. Light wrap and precomp the heavy layers (oceans) for speed [frame_010].
+12. Sun glow: `Keyer (saturation key, alpha)` → `Premult1` → `Glow_Exponential` → `Saturation3` → `Multiply4` (≈0.4, narration) → `Merge3 (plus)` [frame_011].
+13. Sun flare: `SpotFlare` gizmo (glow off, shimmer low), merged with plus [frame_012].
+14. Find the sun's 2D position over time with `Reconcile3D` (an Axis placed on the sun, executed over the frame range) and paste that animation into the flare position [frame_013].
+15. Lens distortion and `LumaGrain` with a mask at the end [frame_014].
+16. 2D fog layer held out with deep: a `Card` rendered via `ScanlineRender`, `DeepMerge (holdout)` against the scene deep, then `DeepBlur` and `DeepToImage` [frame_015].
+17. Without `DeepBlur` the holdout edge is a hard cut; DeepBlur (size ≈100, narration) smooths where the fog meets the rock and ship [frame_016].
+18. Remove haze from the sky: a flat card placed in 3D (same camera) and used as a deep holdout cuts the top of the haze, leaving it only at ocean level [frame_017].
+19. Check the result with the Vectorscope (hue/saturation) [frame_018].
+20. Check exposure with the Waveform (0–100: shadows, midtones, highlights) [frame_019].
+21. Why deep defocus: `DeepCrop` (znear/zfar) isolates any depth range cleanly, showing there are no edge artefacts [frame_020].
+22. `PxF_DeepDefocus` panel (filter bokeh, focus plane, size, max size) gives clean defocus through overlapping water and spray [frame_021].
 
 ### Nodes / Tools / Settings
-[PENDING EXTRACTION]
+- `DeepRead`, `Read`, `DeepRecolor` (depth/color inputs), `DeepMerge` (combine / holdout) [frame_000, frame_001, frame_015]
+- Per element: rebuild → `Copy` (alpha) → `Premult` → precomp (`Write`/`Read`, `Switch`) → DeepRecolor [frame_004]
+- `Remove` (crypto) [frame_005]; `Constant` → `DeepFromImage` [frame_006]
+- `Depth_Slice` (gizmo), `Grade (alpha)`, `Blur` [frame_008]
+- `PxF_DeepDefocus` (bokeh, focus plane, size, max size) [frame_009, frame_021]; `DeepCrop` (znear/zfar) [frame_020]
+- `Keyer (saturation key)`, `Premult`, `Glow_Exponential`, `Saturation`, `Multiply`, `Merge (plus)` [frame_011]; `SpotFlare` [frame_012]; `Reconcile3D` [frame_013]; `LumaGrain` [frame_014]
+- `Card`, `ScanlineRender`, `DeepBlur`, `DeepToImage` [frame_015–frame_017]; Vectorscope / Waveform scopes [frame_018, frame_019]
+- Viewer `sRGB (ACES)`; NukeX title bar [frame_000]
 
 ### Difficulty
-[PENDING EXTRACTION]
+Advanced
 
 ### Foundry App & Version
-[PENDING EXTRACTION]
+NukeX (title bar), ACES viewer. Version not shown. Renders from Houdini.
 
 ### Tags
-[PENDING EXTRACTION]
+compositing, deep-compositing, aovs, merge, defocus, volumetrics, advanced
 
 ---
 
 ## Related Tutorials
-[PENDING EXTRACTION]
+- How to do CG Shader/Beauty Rebuild in Nuke (`how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh.md`): same author; the rebuild done per element here before DeepRecolor.
+- Elevate Your Renders in Post (`elevate-your-renders-in-post-nuke-compositing-full-workshop.md`): the same DeepBlur fog-card holdout, using fake deep from a depth pass (DeepFromDepth) when no deep render exists.

@@ -4,14 +4,16 @@ source: YouTube
 url: https://www.youtube.com/watch?v=uY0lGB55f-8
 author: Fiesta VFX
 ingested: 2026-12-08
-app: "[PENDING]"
-version: "[PENDING]"
-tags: []
-extraction_status: pending
+app: "Nuke"
+version: "not specified"
+tags: [compositing, aovs, merge, channels, grading, beginner]
+extraction_status: complete
 frames_dir: tutorials/frames/nuke-03----how-to-rebuild-a-beauty-pass-02/
-frame_count: 0
-frame_status: pending-selection
+frame_count: 9
+frame_status: complete
 uncertainty_frames: []
+grounding: key-steps-anchored (10/10 steps, 2026-12-08)
+frame_selection: explicit-timestamps (supplied to select_frames.py; NOT evidence that the frames were read -- see `grounding:`)
 ---
 
 # NUKE 03 --  How to Rebuild a Beauty Pass 02
@@ -24,12 +26,7 @@ uncertainty_frames: []
 
 ## Raw Data (for Claude Code extraction)
 
-Frames are not captured yet. Read the timestamped transcript below, pick moments
-that actually show a technique/result worth a still (not blind percentages —
-even within a named chapter, verify the real moment against its timestamps), then run:
-  python select_frames.py nuke-03----how-to-rebuild-a-beauty-pass-02 <ts1> <ts2> ...
-(seconds or mm:ss). This appends a "Captured Frames" section and updates the
-frontmatter before you write the Structured Notes below.
+Frames captured — see "Captured Frames" section below.
 
 
 ### Full Content [0:00]
@@ -96,30 +93,58 @@ frontmatter before you write the Structured Notes below.
 
 ---
 
+## Captured Frames
+
+- [0:45] tutorials/frames/nuke-03----how-to-rebuild-a-beauty-pass-02/frame_000.jpg — shuffle from beauty
+- [1:45] tutorials/frames/nuke-03----how-to-rebuild-a-beauty-pass-02/frame_001.jpg — minus merge beauty without spec
+- [2:08] tutorials/frames/nuke-03----how-to-rebuild-a-beauty-pass-02/frame_002.jpg — plus merge back
+- [2:52] tutorials/frames/nuke-03----how-to-rebuild-a-beauty-pass-02/frame_003.jpg — glow between shuffle and plus
+- [3:55] tutorials/frames/nuke-03----how-to-rebuild-a-beauty-pass-02/frame_004.jpg — backdrop spec
+- [5:05] tutorials/frames/nuke-03----how-to-rebuild-a-beauty-pass-02/frame_005.jpg — sss minus result
+- [5:20] tutorials/frames/nuke-03----how-to-rebuild-a-beauty-pass-02/frame_006.jpg — sss plus chain
+- [6:10] tutorials/frames/nuke-03----how-to-rebuild-a-beauty-pass-02/frame_007.jpg — grade on sss
+- [6:40] tutorials/frames/nuke-03----how-to-rebuild-a-beauty-pass-02/frame_008.jpg — two backdrops in sequence
+
+---
+
 ## Structured Notes
 
 ### Core Technique
-[PENDING EXTRACTION]
+"Plus–minus" (subtract and add back): take the beauty, `Merge` **minus** one AOV out of it, correct that AOV, then `Merge` **plus** it back in. Only the passes being changed are broken out; the rest stays inside the untouched beauty.
 
 ### Summary
-[PENDING EXTRACTION]
+The author's preferred alternative to breaking out every pass. For each AOV to edit, a `Shuffle` pulls it from the stream, a `Merge (minus)` removes it from the beauty (A = pass, B = beauty), and a `Merge (plus)` adds the corrected pass back. With no correction the result equals the original exactly. Each edit sits in its own labelled `Backdrop` and the edits are chained one after another down the main stream (spec first, then SSS). The video stresses operand order: plus is commutative, minus is always A − B as the frame wires show (pass into A, beauty into B, output = beauty without the pass).
 
 ### Key Steps
-[PENDING EXTRACTION]
+1. From the Read, branch a `Shuffle` (Input Layer `specular` → rgba). The EXR has `rgba, diffuse, direct, indirect, specular, emission, transmission, sss` [frame_000, frame_001].
+2. Add a `Merge2` with operation `minus`: A = the specular Shuffle, B = the beauty stream. The viewer shows the beauty without specular (sphere and spring lose their highlights) [frame_001].
+3. Below it, a second `Merge2` with operation `plus`: B = the minus result, A = the specular pass. The image matches the original again [frame_002].
+4. Insert corrections between the Shuffle and the plus. Here a `Glow` (tolerance ≈0.155, brightness 1, size 15 from the panel) so only the brightest highlights glow [frame_003].
+5. Wrap the group in a `Backdrop` labelled `SPEC` (font size raised) [frame_004].
+6. Continue **from the output of the SPEC group**: Shuffle `sss`, Merge `minus` (beauty now without SSS) [frame_005].
+7. Merge `plus` the SSS back [frame_006].
+8. `Grade` on the SSS between Shuffle and plus: multiply 0.6, later 2.38 to brighten it [frame_007, frame_008].
+9. Second `Backdrop` labelled `SSS`; the two groups stack in sequence on the trunk [frame_008].
+10. Rule given: plus is order-free, but minus must be pass (A) out of beauty (B). Swapping the inputs gives the wrong result [no frame: narration 5:15–5:47].
 
 ### Nodes / Tools / Settings
-[PENDING EXTRACTION]
+- `Shuffle` (Input Layer specular / sss) [frame_001, frame_005]
+- `Merge2` operation `minus` (A = pass, B = beauty) [frame_001]; `Merge2` operation `plus` [frame_002, frame_006]
+- `Glow`: tolerance ≈0.155, brightness 1, size 15 [frame_003]
+- `Grade` multiply 0.6 → 2.38 on SSS [frame_007, frame_008]
+- `Backdrop` per edited pass (labels SPEC, SSS) [frame_004, frame_008]
 
 ### Difficulty
-[PENDING EXTRACTION]
+Beginner
 
 ### Foundry App & Version
-[PENDING EXTRACTION]
+Nuke. Version not specified on screen.
 
 ### Tags
-[PENDING EXTRACTION]
+compositing, aovs, merge, channels, grading, beginner
 
 ---
 
 ## Related Tutorials
-[PENDING EXTRACTION]
+- NUKE 02 -- How to Rebuild a Beauty Pass (`nuke-02----how-to-rebuild-a-beauty-pass.md`): the break-out-everything method this video offers an alternative to.
+- How to do CG Shader/Beauty Rebuild in Nuke (`how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh.md`): uses the same subtract-and-add idea (`from`) to find the leftover the passes don't cover.

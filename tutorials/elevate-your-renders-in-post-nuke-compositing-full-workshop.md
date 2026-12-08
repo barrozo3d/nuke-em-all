@@ -4,14 +4,16 @@ source: YouTube
 url: https://www.youtube.com/watch?v=ETV1VTV0vNg
 author: LevelUp+ VFX
 ingested: 2026-12-08
-app: "[PENDING]"
-version: "[PENDING]"
-tags: []
-extraction_status: pending
+app: "Nuke"
+version: "not specified"
+tags: [compositing, aovs, merge, grading, deep-compositing, volumetrics, defocus, intermediate]
+extraction_status: complete
 frames_dir: tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/
-frame_count: 0
-frame_status: pending-selection
+frame_count: 23
+frame_status: complete
 uncertainty_frames: []
+grounding: key-steps-anchored (23/23 steps, 2026-12-08)
+frame_selection: explicit-timestamps (supplied to select_frames.py; NOT evidence that the frames were read -- see `grounding:`)
 ---
 
 # Elevate Your Renders in Post | Nuke Compositing Full Workshop
@@ -32,12 +34,7 @@ _Auto-generated at ingest/frame-capture time — explains why `extraction_status
 
 ---
 
-Frames are not captured yet. Read the timestamped transcript below, pick moments
-that actually show a technique/result worth a still (not blind percentages —
-even within a named chapter, verify the real moment against its timestamps), then run:
-  python select_frames.py elevate-your-renders-in-post-nuke-compositing-full-workshop <ts1> <ts2> ...
-(seconds or mm:ss). This appends a "Captured Frames" section and updates the
-frontmatter before you write the Structured Notes below.
+Frames captured — see "Captured Frames" section below.
 
 
 ### Intro [0:00]
@@ -1098,30 +1095,87 @@ frontmatter before you write the Structured Notes below.
 
 ---
 
+## Captured Frames
+
+- [2:16] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_000.jpg — shader rebuild backdrop final
+- [6:40] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_001.jpg — layer contactsheet blender
+- [8:30] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_002.jpg — diffuse colour direct indirect shuffles
+- [8:48] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_003.jpg — plus then multiply
+- [9:16] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_004.jpg — glossy pass
+- [10:00] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_005.jpg — diffuse plus glossy
+- [10:52] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_006.jpg — transmission
+- [11:55] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_007.jpg — emission plus
+- [12:38] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_008.jpg — environment pass
+- [13:12] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_009.jpg — glow exponential
+- [13:40] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_010.jpg — shader rebuild backdrop
+- [14:30] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_011.jpg — main grade colorcorrect
+- [16:06] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_012.jpg — depth shuffle grade
+- [16:35] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_013.jpg — depth masked grade
+- [17:46] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_014.jpg — grade before glossy
+- [21:30] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_015.jpg — depth mask sampled
+- [22:36] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_016.jpg — fog merge plus
+- [26:30] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_017.jpg — deep from depth recolor
+- [28:05] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_018.jpg — deep point cloud
+- [32:20] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_019.jpg — deep merge holdout
+- [34:05] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_020.jpg — volumetric fog result
+- [40:22] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_021.jpg — emission glow
+- [49:00] tutorials/frames/elevate-your-renders-in-post-nuke-compositing-full-workshop/frame_022.jpg — grain highlights
+
+---
+
 ## Structured Notes
 
 ### Core Technique
-[PENDING EXTRACTION]
+A full environment comp from a Blender/Cycles multi-pass EXR. First a **shader rebuild**: for each of diffuse, glossy and transmission, (Direct + Indirect) × Color, then plus each component, plus Emission and Environment. Then a main grade, depth-masked grades, a depth-pass fog, deep volumetric fog cards (`DeepFromDepth` + `DeepMerge` holdout), lens effects and grain.
 
 ### Summary
-[PENDING EXTRACTION]
+LevelUp+ VFX rebuilds a Blender alley render (light passes `Diffuse_/Glossy_/Transmission_` `Direct`, `Indirect`, `Color`, plus `Emission`, `Environment`, `depth`) inside a backdrop labelled SHADER REBUILD. Each Blender component uses the same maths: **Merge plus** Direct + Indirect, then **Merge multiply** by Color. The components are plussed together, with Emission and Environment added on top. Because every pass is separate, corrections can go *inside* the rebuild. The author's own version put the depth-masked background darkening **before the glossy plus**, so the reflections survive the darkening. Then: a MAIN GRADE (ColorCorrect), depth-pass masks, a far depth fog (Constant colour masked by the graded depth, merged plus), and near volumetric fog. For the fog, `DeepFromDepth` turns the 2D depth into fake deep data, which positions 3D fog cards; these are rendered deep, blurred with a toolkit `DeepBlur`, held out with `DeepMerge (holdout)` and converted back with `DeepToImage`. The author credits VFX Showdown for the deep fog node. Finish: defocus, anamorphic flares from the emission pass, and luma-masked grain.
 
 ### Key Steps
-[PENDING EXTRACTION]
+1. Overview of the finished comp: SHADER REBUILD, MAIN GRADE, FOG and DEEP DEPTH PASS backdrops in sequence; the viewer channel bar lists the Blender layers rgba, depth, Environment, Glossy_Direct, Glossy_Indirect, Glossy_Color, Diffuse_Color, Diffuse_Indirect, Diffuse_Direct, Emission, Transmission_Direct, Transmission_Indirect, Transmission_Color [frame_000].
+2. Inspect all layers with a `LayerContactSheet` [frame_001].
+3. Diffuse: three `Shuffle`s (Diffuse_Direct, Diffuse_Indirect, Diffuse_Color) off Dots; the first Merge appears as `(over)` by default [frame_002].
+4. Set the Direct+Indirect Merge to `plus` and the Merge with Color to `multiply` ("a plus and then a multiply") [frame_003].
+5. Glossy: copy the same Shuffle/plus/multiply block with the Glossy layers [frame_004].
+6. Plus the glossy result onto diffuse: the reflections appear on top [frame_005].
+7. Transmission: same block (Transmission_Direct / _Indirect / _Color), then plus [frame_006].
+8. Emission: a single Shuffle, no maths, plus onto the rebuild [frame_007].
+9. Environment: Shuffle `Environment` and plus it (black here since it carries no alpha; it shows where the world/sky is visible) [frame_008].
+10. Glow on the lights: a toolkit Glow Exponential (the narration names the Spin tools glow) after the rebuild [frame_009].
+11. Select everything and wrap it in a `Backdrop` labelled SHADER REBUILD [frame_010].
+12. MAIN GRADE backdrop: `ColorCorrect` with contrast 1.2 and gain 2 (narration), shadows and midtones pushed toward blue [frame_011].
+13. Shuffle `depth` and `Grade` it (black/white point) into a 0–1 mask; grade the alpha too, or the mask won't work [frame_012].
+14. Use it as a mask: `Shuffle31` (depth) → `Grade35` → **mask** input of `Grade36` after `ColorCorrect22` to darken the background [frame_013].
+15. The author's preferred version puts the depth-masked Grade **inside the shader rebuild, before the glossy plus** (the crossed-out node in the backdrop), so the background darkens but its reflections are kept [frame_014].
+16. Far depth fog: `Shuffle34` depth → `Grade45`, black/white point set by sampling the depth (narration: about 300 for the far point) [frame_015].
+17. Fog colour (Constant/colour) masked by that depth (`Merge` set to mask), then merged over the image with `plus` (not over) so it adds light; Blurs and gain inside a FOG backdrop [frame_016].
+18. Near volumetric fog, DEEP DEPTH PASS backdrop: `Crop8` → `DeepFromDepth2` (uses the depth channel) → `DeepRecolor3` (color + depth) → `DeepToPoints3` with `Camera3` imported from Blender [frame_017, frame_018].
+19. In the 3D view of the point cloud, place fog cards at the right depth (Blender-style G/S hotkeys enabled) [frame_018].
+20. Render the cards deep, `DeepBlur` (toolkit node, has an "alpha add" for inputs without alpha), and `DeepMerge` set to **holdout** against the DeepRecolor so the alley geometry cuts the fog [frame_019].
+21. `DeepToImage` back to 2D, merge over (or plus); alpha add set just above 0, contrast/saturation for density and light colour; the result is volumetric fog in front of the character [frame_020].
+22. Lens FX: a defocus node focused on the character, set to match Blender's defocus (node name unclear in the narration, 'see to focus' [transcript 38:48]), then anamorphic flares from the Emission pass with `bm_OpticalGlow` [frame_021].
+23. Grain: `Soften1` → `Keyer10 (luminance key)` as a mask so `LumaGrain` sits mostly in the dark areas, not the highlights [frame_022].
 
 ### Nodes / Tools / Settings
-[PENDING EXTRACTION]
+- Blender layer names: Diffuse_Direct/Indirect/Color, Glossy_Direct/Indirect/Color, Transmission_Direct/Indirect/Color, Emission, Environment, depth [frame_000]
+- `Shuffle`, `Merge2` `plus` (Direct+Indirect) and `multiply` (× Color) [frame_003]; `LayerContactSheet` [frame_001]
+- `ColorCorrect` (contrast 1.2, gain 2, per narration) [frame_011]; `Grade` on depth with mask input [frame_013, frame_015]
+- Deep: `DeepFromDepth`, `DeepRecolor`, `DeepToPoints`, `Camera`, `DeepBlur` (toolkit), `DeepMerge (holdout)`, `DeepToImage` [frame_018–frame_020]
+- Lens/finish: `bm_OpticalGlow` [frame_021]; `Soften`, `Keyer (luminance key)`, `LumaGrain` [frame_022]
+- Toolkit nodes from the Nuke Survival Toolkit (narration)
 
 ### Difficulty
-[PENDING EXTRACTION]
+Intermediate
 
 ### Foundry App & Version
-[PENDING EXTRACTION]
+Nuke (render from Blender/Cycles). Version not specified on screen.
 
 ### Tags
-[PENDING EXTRACTION]
+compositing, aovs, merge, grading, deep-compositing, volumetrics, defocus, intermediate
 
 ---
 
 ## Related Tutorials
-[PENDING EXTRACTION]
+- How to do CG Shader/Beauty Rebuild in Nuke (`how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh.md`): same plus-multiply rebuild with Redshift names; same author as the deep fog node credited here.
+- Intro to Deep Compositing (`intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-.md`): real deep renders instead of DeepFromDepth; same holdout/DeepBlur fog-card idea.
+- How to use NUKE to Composite Blender Renders (`how-to-use-nuke-to-composite-blender-renders.md`): Blender pass setup and template for the same pass names.

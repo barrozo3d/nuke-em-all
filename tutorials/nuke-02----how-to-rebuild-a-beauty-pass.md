@@ -4,14 +4,16 @@ source: YouTube
 url: https://www.youtube.com/watch?v=6vxc61zriAQ
 author: Fiesta VFX
 ingested: 2026-12-08
-app: "[PENDING]"
-version: "[PENDING]"
-tags: []
-extraction_status: pending
+app: "Nuke"
+version: "not specified"
+tags: [compositing, aovs, channels, merge, grading, beginner]
+extraction_status: complete
 frames_dir: tutorials/frames/nuke-02----how-to-rebuild-a-beauty-pass/
-frame_count: 0
-frame_status: pending-selection
+frame_count: 9
+frame_status: complete
 uncertainty_frames: []
+grounding: key-steps-anchored (10/10 steps, 2026-12-08)
+frame_selection: explicit-timestamps (supplied to select_frames.py; NOT evidence that the frames were read -- see `grounding:`)
 ---
 
 # Nuke 02 -- How to Rebuild a Beauty Pass
@@ -24,12 +26,7 @@ uncertainty_frames: []
 
 ## Raw Data (for Claude Code extraction)
 
-Frames are not captured yet. Read the timestamped transcript below, pick moments
-that actually show a technique/result worth a still (not blind percentages —
-even within a named chapter, verify the real moment against its timestamps), then run:
-  python select_frames.py nuke-02----how-to-rebuild-a-beauty-pass <ts1> <ts2> ...
-(seconds or mm:ss). This appends a "Captured Frames" section and updates the
-frontmatter before you write the Structured Notes below.
+Frames captured — see "Captured Frames" section below.
 
 
 ### Full Content [0:00]
@@ -104,30 +101,58 @@ frontmatter before you write the Structured Notes below.
 
 ---
 
+## Captured Frames
+
+- [1:08] tutorials/frames/nuke-02----how-to-rebuild-a-beauty-pass/frame_000.jpg — shuffle input layer list
+- [1:50] tutorials/frames/nuke-02----how-to-rebuild-a-beauty-pass/frame_001.jpg — shuffle diffuse labelled
+- [4:05] tutorials/frames/nuke-02----how-to-rebuild-a-beauty-pass/frame_002.jpg — four shuffles spec trans sss
+- [5:10] tutorials/frames/nuke-02----how-to-rebuild-a-beauty-pass/frame_003.jpg — merge chain diffuse spec trans
+- [5:40] tutorials/frames/nuke-02----how-to-rebuild-a-beauty-pass/frame_004.jpg — compare dot vs merge
+- [6:30] tutorials/frames/nuke-02----how-to-rebuild-a-beauty-pass/frame_005.jpg — blur on specular
+- [7:20] tutorials/frames/nuke-02----how-to-rebuild-a-beauty-pass/frame_006.jpg — glow on specular
+- [7:50] tutorials/frames/nuke-02----how-to-rebuild-a-beauty-pass/frame_007.jpg — grade sss green
+- [8:00] tutorials/frames/nuke-02----how-to-rebuild-a-beauty-pass/frame_008.jpg — grade diffuse multiply
+
+---
+
 ## Structured Notes
 
 ### Core Technique
-[PENDING EXTRACTION]
+"Break out and rebuild": a `Shuffle` per AOV pulls each light component (diffuse, specular, transmission, SSS) out of a multi-layer EXR, the passes are recombined with a chain of `Merge` nodes so they equal the beauty again, and per-pass corrections (`Glow`, `Grade`) go between each Shuffle and its merge.
 
 ### Summary
-[PENDING EXTRACTION]
+Beginner introduction to the beauty rebuild. The viewer learns what `Shuffle` does (picks one layer of the EXR into rgba), how to fan several Shuffles off a row of `Dot`s, how to recombine them and compare against the original, and why: once split, each component can be adjusted on its own (bloom on specular, a colour shift on SSS, darker diffuse). The video ends with the "studio minimum" pass list and points to a second method, plus–minus, covered in the next video (Fiesta VFX "NUKE 03").
 
 ### Key Steps
-[PENDING EXTRACTION]
+1. Create a `Shuffle` off the `Read`; in **Input Layer** pick an AOV. The list shows only the layers in this EXR: here `rgba, diffuse, direct, indirect, specular, emission, transmission, sss` (viewer channel bar) [frame_000]. Shown: `diffuse` → rgba [frame_001].
+2. Label each Shuffle on its Node tab (Label = diffuse / spec / transmission / sss) [frame_002].
+3. Fan the Shuffles off a horizontal line of `Dot`s from the Read (Ctrl-click a wire to add a Dot). Copy-paste a Shuffle with nothing selected so it pastes unconnected [frame_002].
+4. Recombine with a chain of `Merge2` nodes, B = the running result, A = the next pass. **The frames show operation `over`** (`Merge1 (over)`, `Merge2 (over)`) even though the narration only says "merge is A over B" [frame_003]. It works here only because the shuffled AOVs carry no alpha, so over behaves like plus. The correct operation for adding light passes is `plus` (see the VFX Showdown entry).
+5. Compare the rebuild with the original: view the Read's Dot on viewer input 1 and the last Merge on input 2, then flip between them. They look identical [frame_004].
+6. Per-pass edit, test 1: a `Blur` on specular before its merge gives a soft bloom (too strong, then disabled) [frame_005].
+7. Per-pass edit, test 2: a `Glow` on specular instead (brightness 0.55, size 17 read from the panel) gives a faint bloom on the bright spots only [frame_006].
+8. `Grade` on SSS: multiply tinted toward green turns the subsurface spring green, other passes untouched [frame_007].
+9. `Grade` on diffuse: multiply 0.57 darkens only the diffuse component [frame_008].
+10. Which passes to render: studios keep a fixed standard set and add passes on request. Basic minimum named: diffuse, specular, transmission, SSS, Z-depth, Cryptomatte [no frame: narration only, 8:23–8:56].
 
 ### Nodes / Tools / Settings
-[PENDING EXTRACTION]
+- `Read` (multi-layer EXR) → `Dot` row → `Shuffle` ×4 (Input Layer = diffuse / specular / transmission / sss, output rgba) [frame_001, frame_002]
+- `Merge2` ×3, operation shown as `over` [frame_003]: use `plus` for light AOVs
+- Per-pass corrections: `Blur` (tried, then disabled) [frame_005], `Glow` brightness ≈0.55, size 17 [frame_006], `Grade` multiply (SSS green tint [frame_007]; diffuse 0.57 [frame_008])
+- EXR layers in this render: rgba, diffuse, direct, indirect, specular, emission, transmission, sss [frame_000]
 
 ### Difficulty
-[PENDING EXTRACTION]
+Beginner
 
 ### Foundry App & Version
-[PENDING EXTRACTION]
+Nuke. Version not specified on screen.
 
 ### Tags
-[PENDING EXTRACTION]
+compositing, aovs, channels, merge, grading, beginner
 
 ---
 
 ## Related Tutorials
-[PENDING EXTRACTION]
+- NUKE 03 -- How to Rebuild a Beauty Pass 02 (`nuke-03----how-to-rebuild-a-beauty-pass-02.md`): the plus–minus alternative from the same author.
+- How to do CG Shader/Beauty Rebuild in Nuke (`how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh.md`): explains why `plus` (not over) is the correct operation, plus the multiply and divide variants.
+- Shuffle and Channel Management (`shuffle-and-channel-management-nuke-compositing-beginner-intermediate.md`): shares `channels`, Shuffle fundamentals.
