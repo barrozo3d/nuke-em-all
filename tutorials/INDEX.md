@@ -1632,6 +1632,17 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Summary:** [PENDING EXTRACTION]
 - **File:** tutorials/nuke-03----how-to-rebuild-a-beauty-pass-02.md
 
+
+### Nuke 02 -- How to Rebuild a Beauty Pass
+- **Source:** YouTube
+- **URL:** https://www.youtube.com/watch?v=6vxc61zriAQ
+- **Author:** Fiesta VFX
+- **App:** [PENDING]
+- **Version:** [PENDING]
+- **Tags:** [PENDING]
+- **Summary:** [PENDING EXTRACTION]
+- **File:** tutorials/nuke-02----how-to-rebuild-a-beauty-pass.md
+
 ---
 
 ## Tag Reference
