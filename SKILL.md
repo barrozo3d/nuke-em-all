@@ -55,6 +55,7 @@ Before answering, search `tutorials/INDEX.md` for entries matching the technique
 | `references/mari-texturing.md` | Mari — channels, layers, UDIMs, projections, procedurals, baking |
 | `references/katana-lookdev-lighting.md` | Katana — SceneGraph vs. NodeGraph, Macros, lookdev, USD (UsdSuperLayer/UsdMaterial), lighting, CEL |
 | `references/foundations-overview.md` | Cross-app theory — premult, OCIO color management, linear vs. log, AOVs, deep comp, Cryptomatte, ST maps |
+| `references/beauty-rebuild-synthesis.md` | Beauty/shader rebuild: methods (additive, plus-minus, light×colour, divide, light groups, deep), essential AOVs, Blender/Redshift/Karma name map. Built from 5 ingested tutorials, cited per line |
 | `references/version-tracker.md` | Version state — last changelog check date, known versions per app, URL patterns for auto-update |
 
 > ### ⚠️ Reference files are not all trustworthy
