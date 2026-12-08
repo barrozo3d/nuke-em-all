@@ -1643,6 +1643,17 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Summary:** [PENDING EXTRACTION]
 - **File:** tutorials/nuke-02----how-to-rebuild-a-beauty-pass.md
 
+
+### How to do CG Shader/Beauty Rebuild in Nuke | AOVs | Nuke Guide #nuke #compositing #cg #shaders
+- **Source:** YouTube
+- **URL:** https://www.youtube.com/watch?v=st2i80rzoWY
+- **Author:** VFX SHOWDOWN
+- **App:** [PENDING]
+- **Version:** [PENDING]
+- **Tags:** [PENDING]
+- **Summary:** [PENDING EXTRACTION]
+- **File:** tutorials/how-to-do-cg-shaderbeauty-rebuild-in-nuke-aovs-nuke-guide-nuke-compositing-cg-sh.md
+
 ---
 
 ## Tag Reference
