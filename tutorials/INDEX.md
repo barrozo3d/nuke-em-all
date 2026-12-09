@@ -1676,6 +1676,17 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Summary:** [PENDING EXTRACTION]
 - **File:** tutorials/how-to-use-the-postage-stamp-node-in-nuke.md
 
+
+### Tool Time in Nuke: Episode 1- Stamps and Apchroma (With Adrian Pueyo)
+- **Source:** YouTube
+- **URL:** https://www.youtube.com/watch?v=K28VNUVseTY
+- **Author:** VFXforFilmmakers.com
+- **App:** [PENDING]
+- **Version:** [PENDING]
+- **Tags:** [PENDING]
+- **Summary:** [PENDING EXTRACTION]
+- **File:** tutorials/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo.md
+
 ---
 
 ## Tag Reference
