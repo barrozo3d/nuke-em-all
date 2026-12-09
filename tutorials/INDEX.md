@@ -1709,6 +1709,17 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Summary:** [PENDING EXTRACTION]
 - **File:** tutorials/10-ways-to-organize-your-nuke-script.md
 
+
+### Master Node Organization in Nuke Like a Pro!
+- **Source:** YouTube
+- **URL:** https://www.youtube.com/watch?v=sgTOLZ-IxNk
+- **Author:** VFX Odyssey
+- **App:** [PENDING]
+- **Version:** [PENDING]
+- **Tags:** [PENDING]
+- **Summary:** [PENDING EXTRACTION]
+- **File:** tutorials/master-node-organization-in-nuke-like-a-pro.md
+
 ---
 
 ## Tag Reference
