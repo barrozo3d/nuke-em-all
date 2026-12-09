@@ -1687,6 +1687,17 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Summary:** [PENDING EXTRACTION]
 - **File:** tutorials/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo.md
 
+
+### Script Organization - Part 1
+- **Source:** YouTube
+- **URL:** https://www.youtube.com/watch?v=0_PFVOmTZ4o
+- **Author:** Foundry Learn
+- **App:** [PENDING]
+- **Version:** [PENDING]
+- **Tags:** [PENDING]
+- **Summary:** [PENDING EXTRACTION]
+- **File:** tutorials/script-organization---part-1.md
+
 ---
 
 ## Tag Reference
