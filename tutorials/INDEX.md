@@ -1698,6 +1698,17 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Summary:** [PENDING EXTRACTION]
 - **File:** tutorials/script-organization---part-1.md
 
+
+### 10 Ways to Organize Your Nuke Script
+- **Source:** YouTube
+- **URL:** https://www.youtube.com/watch?v=7Rr_jH1bCUE
+- **Author:** Work Smart With Nuke!
+- **App:** [PENDING]
+- **Version:** [PENDING]
+- **Tags:** [PENDING]
+- **Summary:** [PENDING EXTRACTION]
+- **File:** tutorials/10-ways-to-organize-your-nuke-script.md
+
 ---
 
 ## Tag Reference
