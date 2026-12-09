@@ -1670,10 +1670,10 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Source:** YouTube
 - **URL:** https://www.youtube.com/watch?v=s0rfsSOcd-I
 - **Author:** Academy Of Animated Art
-- **App:** [PENDING]
-- **Version:** [PENDING]
-- **Tags:** [PENDING]
-- **Summary:** [PENDING EXTRACTION]
+- **App:** Nuke
+- **Version:** not specified (Nuke 12-era UI)
+- **Tags:** compositing, beginner
+- **Summary:** This video demonstrates a technique. A PostageStamp with **hide input** references a Read anywhere in the script without a visible wire (the wire shows only while the stamp is selected); all Reads and passes sit in labelled backdrops at the top, so a new render version is swapped in one place.
 - **File:** tutorials/how-to-use-the-postage-stamp-node-in-nuke.md
 
 
@@ -1681,10 +1681,10 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Source:** YouTube
 - **URL:** https://www.youtube.com/watch?v=K28VNUVseTY
 - **Author:** VFXforFilmmakers.com
-- **App:** [PENDING]
-- **Version:** [PENDING]
-- **Tags:** [PENDING]
-- **Summary:** [PENDING EXTRACTION]
+- **App:** Nuke
+- **Version:** not specified (ACES-config session, 2020)
+- **Tags:** compositing, gizmo, python-scripting, intermediate
+- **Summary:** This video demonstrates a technique. Adrian Pueyo demos **Stamps**: an Anchor per asset kept at the top, Wired Stamps with hidden self-reconnecting inputs anywhere else; F8 creates a stamp or opens the selector (by tag, backdrop, popularity, title); hash-based reconnection, reconnect by title for pasted pieces, auto-reconnect by title for templates. Last part: the apChroma chromatic-aberration gizmo (spectrum, UV/STMap input).
 - **File:** tutorials/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo.md
 
 
@@ -1692,10 +1692,10 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Source:** YouTube
 - **URL:** https://www.youtube.com/watch?v=0_PFVOmTZ4o
 - **Author:** Foundry Learn
-- **App:** [PENDING]
-- **Version:** [PENDING]
-- **Tags:** [PENDING]
-- **Summary:** [PENDING EXTRACTION]
+- **App:** Nuke
+- **Version:** Nuke 12.2
+- **Tags:** compositing, beginner
+- **Summary:** This video demonstrates a technique. Foundry Learn: why organisation matters (a huge script nobody could split), the tenets (explicit, premultiplied, additive, over; form follows function), and the tools: backdrops (also bookmarks), sticky notes (Alt+N), unique node names, Node-tab labels and labelled Dots.
 - **File:** tutorials/script-organization---part-1.md
 
 
@@ -1703,10 +1703,10 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Source:** YouTube
 - **URL:** https://www.youtube.com/watch?v=7Rr_jH1bCUE
 - **Author:** Work Smart With Nuke!
-- **App:** [PENDING]
-- **Version:** [PENDING]
-- **Tags:** [PENDING]
-- **Summary:** [PENDING EXTRACTION]
+- **App:** Nuke
+- **Version:** not specified
+- **Tags:** compositing, beginner
+- **Summary:** This video demonstrates a technique. Ten clean-up habits: delete unused nodes, a plate-to-Write trunk, grid snapping (Preferences > Node Graph), Dots with hidden inputs and big labels, L to line up, M to merge, coloured labelled backdrops, renaming plus / search, sticky notes, node colours.
 - **File:** tutorials/10-ways-to-organize-your-nuke-script.md
 
 
@@ -1714,10 +1714,10 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Source:** YouTube
 - **URL:** https://www.youtube.com/watch?v=sgTOLZ-IxNk
 - **Author:** VFX Odyssey
-- **App:** [PENDING]
-- **Version:** [PENDING]
-- **Tags:** [PENDING]
-- **Summary:** [PENDING EXTRACTION]
+- **App:** Nuke
+- **Version:** not specified
+- **Tags:** compositing, beginner
+- **Summary:** This video demonstrates a technique. Beginner hygiene: connect and disconnect (Ctrl+Shift+X), node order matters, labelled coloured backdrops (Ctrl-click moves only the backdrop), Dots to reroute crossing wires.
 - **File:** tutorials/master-node-organization-in-nuke-like-a-pro.md
 
 ---

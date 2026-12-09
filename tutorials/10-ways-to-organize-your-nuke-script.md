@@ -4,14 +4,15 @@ source: YouTube
 url: https://www.youtube.com/watch?v=7Rr_jH1bCUE
 author: Work Smart With Nuke!
 ingested: 2026-12-09
-app: "[PENDING]"
-version: "[PENDING]"
-tags: []
-extraction_status: pending
+app: "Nuke"
+version: "not specified"
+tags: [compositing, beginner]
+extraction_status: complete
 frames_dir: tutorials/frames/10-ways-to-organize-your-nuke-script/
-frame_count: 0
-frame_status: pending-selection
+frame_count: 14
+frame_status: complete
 uncertainty_frames: []
+frame_selection: explicit-timestamps (supplied to select_frames.py; NOT evidence that the frames were read -- see `grounding:`)
 ---
 
 # 10 Ways to Organize Your Nuke Script
@@ -24,12 +25,7 @@ uncertainty_frames: []
 
 ## Raw Data (for Claude Code extraction)
 
-Frames are not captured yet. Read the timestamped transcript below, pick moments
-that actually show a technique/result worth a still (not blind percentages —
-even within a named chapter, verify the real moment against its timestamps), then run:
-  python select_frames.py 10-ways-to-organize-your-nuke-script <ts1> <ts2> ...
-(seconds or mm:ss). This appends a "Captured Frames" section and updates the
-frontmatter before you write the Structured Notes below.
+Frames captured — see "Captured Frames" section below.
 
 
 ### Intro [0:00]
@@ -232,30 +228,66 @@ frontmatter before you write the Structured Notes below.
 
 ---
 
+## Captured Frames
+
+- [0:42] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_000.jpg — messy spaghetti
+- [2:15] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_001.jpg — tree trunk branches
+- [3:13] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_002.jpg — prefs grid snap
+- [4:35] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_003.jpg — add dot ctrl
+- [4:56] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_004.jpg — dot hide input
+- [5:10] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_005.jpg — dot label size30
+- [5:45] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_006.jpg — l key lineup
+- [5:53] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_007.jpg — m key merge rotos
+- [6:45] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_008.jpg — labelled backdrops
+- [7:05] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_009.jpg — backdrop colour
+- [7:42] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_010.jpg — search slash
+- [8:40] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_011.jpg — sticky notes
+- [9:12] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_012.jpg — green read node
+- [9:43] tutorials/frames/10-ways-to-organize-your-nuke-script/frame_013.jpg — final tree
+
+---
+
 ## Structured Notes
 
 ### Core Technique
-[PENDING EXTRACTION]
+Ten habits that turn a "spaghetti" script into a Nuke tree: delete unused nodes, plate at the top and Write at the bottom with the B pipe as the trunk, snap to grid, Dots (with hidden inputs and big labels), L to line up, backdrops, names and / search, sticky notes, and node colours.
 
 ### Summary
-[PENDING EXTRACTION]
+This video demonstrates a technique. Senior compositor Laura Hitchcock cleans a deliberately messy script: delete disabled and duplicate nodes (one Read, not three copies), straighten it into a trunk with element branches merged over, turn on grid snapping in Preferences → Node Graph, add Dots and hide their input with a large label such as PLATE, line up a pile of rotos with L and merge them with M, wrap branches in coloured labelled backdrops, rename nodes so the / search finds them, leave sticky notes, and colour nodes (bright green plates, red "fix me").
 
 ### Key Steps
-[PENDING EXTRACTION]
+1. Starting point: a tangled "bowl of spaghetti" script [frame_000].
+2. Delete what isn't needed (disabled nodes, duplicate Reads): fewer nodes are faster and easier to swap; the graph mid-cleanup [frame_001].
+3. Make it a tree: plate Read at the top, Write at the bottom, a straight B-pipe trunk with elements merged over from the side [frame_003; transcript 1:37].
+4. Edit → Preferences → Panels → **Node Graph**: `grid size` 100 × 100, `snap to grid`, `show grid`; also visible: `tile size` 80 × 18 with `snap to node`, `postage stamp mode: Current frame`, autolabel [frame_002]. Turn off show grid but keep snapping; backslash toggles snapping per node [transcript 3:40].
+5. Dots: period key, or Ctrl-click on a pipe [frame_003; transcript 4:28].
+6. A Dot's panel has **hide input**; once ticked, clicking away hides the wire, selecting the Dot shows where it connects [frame_004; transcript 4:52].
+7. Label the hidden Dot (`PLATE`) and set its font size (`note_font`) to 30 so it reads when zoomed out; selected, its wire shows [frame_005].
+8. Select a jumble of roto nodes and press **L** to line them up [frame_006].
+9. With them still selected press **M** to merge them all together [frame_007].
+10. Backdrops: select nodes, Tab → Backdrop; label (`FrameBlend`) with a large font [frame_008].
+11. Backdrop colour from the colour wheel; Ctrl-drag a corner to resize [frame_009; transcript 6:56].
+12. Rename nodes (a Merge named for its job, `AddSnow`) so **/** in the node graph finds them; / then Enter again jumps to the next match [frame_010; transcript 7:36].
+13. Sticky notes for yourself, templates or client notes (">>Add Snow Here"), larger font, colourable [frame_011].
+14. Node colours: plates bright green so they can't be missed, red for "fix me" [frame_012; transcript 9:00]; the cleaned tree with coloured backdrops [frame_013].
 
 ### Nodes / Tools / Settings
-[PENDING EXTRACTION]
+- Preferences → Node Graph: grid size, snap to grid, show grid, tile size, snap to node, postage stamp mode [frame_002]
+- `Dot`: period or Ctrl-click a pipe; hide input; label; `note_font` size 30 [frame_004, frame_005]
+- Hotkeys: L line up, M merge selected, / search node graph, \ toggle snap [frame_006, frame_007; transcript 4:12, 7:36]
+- `Backdrop` label, font, colour; `StickyNote` [frame_008, frame_009, frame_011]
 
 ### Difficulty
-[PENDING EXTRACTION]
+Beginner
 
 ### Foundry App & Version
-[PENDING EXTRACTION]
+Nuke. Version not stated.
 
 ### Tags
-[PENDING EXTRACTION]
+compositing, beginner
 
 ---
 
 ## Related Tutorials
-[PENDING EXTRACTION]
+- Script Organization - Part 1 (`script-organization---part-1.md`): Foundry's reasons behind the same tools.
+- How to use the Postage Stamp Node in Nuke (`how-to-use-the-postage-stamp-node-in-nuke.md`): hidden input on a PostageStamp instead of a Dot.

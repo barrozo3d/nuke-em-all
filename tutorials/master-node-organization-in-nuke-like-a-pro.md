@@ -4,14 +4,15 @@ source: YouTube
 url: https://www.youtube.com/watch?v=sgTOLZ-IxNk
 author: VFX Odyssey
 ingested: 2026-12-09
-app: "[PENDING]"
-version: "[PENDING]"
-tags: []
-extraction_status: pending
+app: "Nuke"
+version: "not specified"
+tags: [compositing, beginner]
+extraction_status: complete
 frames_dir: tutorials/frames/master-node-organization-in-nuke-like-a-pro/
-frame_count: 0
-frame_status: pending-selection
+frame_count: 10
+frame_status: complete
 uncertainty_frames: []
+frame_selection: explicit-timestamps (supplied to select_frames.py; NOT evidence that the frames were read -- see `grounding:`)
 ---
 
 # Master Node Organization in Nuke Like a Pro!
@@ -32,12 +33,7 @@ _Auto-generated at ingest/frame-capture time — explains why `extraction_status
 
 ---
 
-Frames are not captured yet. Read the timestamped transcript below, pick moments
-that actually show a technique/result worth a still (not blind percentages —
-even within a named chapter, verify the real moment against its timestamps), then run:
-  python select_frames.py master-node-organization-in-nuke-like-a-pro <ts1> <ts2> ...
-(seconds or mm:ss). This appends a "Captured Frames" section and updates the
-frontmatter before you write the Structured Notes below.
+Frames captured — see "Captured Frames" section below.
 
 
 ### Full Content [0:00]
@@ -104,30 +100,56 @@ frontmatter before you write the Structured Notes below.
 
 ---
 
+## Captured Frames
+
+- [0:50] tutorials/frames/master-node-organization-in-nuke-like-a-pro/frame_000.jpg — connect nodes
+- [1:40] tutorials/frames/master-node-organization-in-nuke-like-a-pro/frame_001.jpg — ctrl shift x disconnect
+- [2:25] tutorials/frames/master-node-organization-in-nuke-like-a-pro/frame_002.jpg — order compare
+- [3:40] tutorials/frames/master-node-organization-in-nuke-like-a-pro/frame_003.jpg — backdrop created
+- [4:20] tutorials/frames/master-node-organization-in-nuke-like-a-pro/frame_004.jpg — backdrop label size
+- [4:40] tutorials/frames/master-node-organization-in-nuke-like-a-pro/frame_005.jpg — ctrl click backdrop only
+- [4:55] tutorials/frames/master-node-organization-in-nuke-like-a-pro/frame_006.jpg — backdrop colour
+- [5:40] tutorials/frames/master-node-organization-in-nuke-like-a-pro/frame_007.jpg — overlapping lines
+- [6:30] tutorials/frames/master-node-organization-in-nuke-like-a-pro/frame_008.jpg — dots rerouting
+- [7:05] tutorials/frames/master-node-organization-in-nuke-like-a-pro/frame_009.jpg — dot fork layout
+
+---
+
 ## Structured Notes
 
 ### Core Technique
-[PENDING EXTRACTION]
+Beginner node-graph hygiene: connect top to bottom, mind node order, group with labelled coloured backdrops (Ctrl-click moves only the backdrop), and reroute crossing wires with Dots.
 
 ### Summary
-[PENDING EXTRACTION]
+This video demonstrates a technique. VFX Odyssey shows how to connect and disconnect nodes, proves that order matters (ColorCorrect then Blur differs from Blur then ColorCorrect), groups both branches in a backdrop labelled "Color Correction", resizes it alone with Ctrl, colours it, then untangles a Read feeding both bg inputs of a Roto and a Merge using Dots.
 
 ### Key Steps
-[PENDING EXTRACTION]
+1. Connect by dragging from an output to an input or the reverse; press 1 to view [frame_000].
+2. **Ctrl+Shift+X** disconnects the selected node [frame_001].
+3. Order matters: Read → ColorCorrect1 → Blur1 vs Read → Blur2 → ColorCorrect2 (Alt+C duplicates) give different results, compared in the viewer [frame_002].
+4. Tab → Backdrop around the selected nodes; dragging the backdrop moves everything on it [frame_003].
+5. Label it `Color Correction` and raise the font size (42) [frame_004].
+6. **Ctrl-click** the backdrop to select only the backdrop and resize it without moving the nodes [frame_005].
+7. Colour the backdrop [frame_006].
+8. The problem: one Read feeds both `Roto1` bg and `Merge1` B, the wires overlap and are hard to change [frame_007].
+9. Add Dots (period key; Ctrl adds more) to reroute the wires so each one can be followed [frame_008].
+10. Final layout: a Dot fork under the Read keeps the source separate from its branches [frame_009].
 
 ### Nodes / Tools / Settings
-[PENDING EXTRACTION]
+- Hotkeys: Ctrl+Shift+X disconnect, Alt+C duplicate, 1 view, period Dot [frame_001, frame_002, frame_008]
+- `Backdrop`: label, font 42, bookmark, Z Order, colour; Ctrl-click selects the backdrop alone [frame_004, frame_005, frame_006]
 
 ### Difficulty
-[PENDING EXTRACTION]
+Beginner
 
 ### Foundry App & Version
-[PENDING EXTRACTION]
+Nuke. Version not stated.
 
 ### Tags
-[PENDING EXTRACTION]
+compositing, beginner
 
 ---
 
 ## Related Tutorials
-[PENDING EXTRACTION]
+- 10 Ways to Organize Your Nuke Script (`10-ways-to-organize-your-nuke-script.md`): the same tools plus hidden-input Dots and search.
+- Script Organization - Part 1 (`script-organization---part-1.md`): why organisation matters in production.

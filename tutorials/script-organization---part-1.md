@@ -4,14 +4,16 @@ source: YouTube
 url: https://www.youtube.com/watch?v=0_PFVOmTZ4o
 author: Foundry Learn
 ingested: 2026-12-09
-app: "[PENDING]"
-version: "[PENDING]"
-tags: []
-extraction_status: pending
+app: "Nuke"
+version: "Nuke 12.2"
+tags: [compositing, beginner]
+extraction_status: complete
 frames_dir: tutorials/frames/script-organization---part-1/
-frame_count: 0
-frame_status: pending-selection
+frame_count: 8
+frame_status: complete
 uncertainty_frames: []
+grounding: key-steps-anchored (8/8 steps, 2026-12-09)
+frame_selection: explicit-timestamps (supplied to select_frames.py; NOT evidence that the frames were read -- see `grounding:`)
 ---
 
 # Script Organization - Part 1
@@ -24,12 +26,7 @@ uncertainty_frames: []
 
 ## Raw Data (for Claude Code extraction)
 
-Frames are not captured yet. Read the timestamped transcript below, pick moments
-that actually show a technique/result worth a still (not blind percentages —
-even within a named chapter, verify the real moment against its timestamps), then run:
-  python select_frames.py script-organization---part-1 <ts1> <ts2> ...
-(seconds or mm:ss). This appends a "Captured Frames" section and updates the
-frontmatter before you write the Structured Notes below.
+Frames captured — see "Captured Frames" section below.
 
 
 ### Benefits of organization [0:00]
@@ -146,30 +143,55 @@ frontmatter before you write the Structured Notes below.
 
 ---
 
+## Captured Frames
+
+- [0:50] tutorials/frames/script-organization---part-1/frame_000.jpg — huge script
+- [1:55] tutorials/frames/script-organization---part-1/frame_001.jpg — tenets slide
+- [3:20] tutorials/frames/script-organization---part-1/frame_002.jpg — roto vs constant mask
+- [3:52] tutorials/frames/script-organization---part-1/frame_003.jpg — shuffle alpha vs autoalpha
+- [4:30] tutorials/frames/script-organization---part-1/frame_004.jpg — backdrops sticky
+- [5:10] tutorials/frames/script-organization---part-1/frame_005.jpg — named nodes
+- [5:35] tutorials/frames/script-organization---part-1/frame_006.jpg — node tab label
+- [6:35] tutorials/frames/script-organization---part-1/frame_007.jpg — dot labels
+
+---
+
 ## Structured Notes
 
 ### Core Technique
-[PENDING EXTRACTION]
+Foundry's script-organisation tenets: work **explicitly** (show the work in the node graph), premultiplied, additively and with over, and let **form follow function**; annotate with backdrops, stickies, node names, labels and labelled Dots.
 
 ### Summary
-[PENDING EXTRACTION]
+This video demonstrates a technique. A Foundry Learn lesson opens on a huge production script that took days to render and could not be split between artists, then lists the tenets. "Explicit" means choosing the node layout that shows what happens from far away: a Constant + Roto as a mask instead of a coloured Roto, a Shuffle adding a solid alpha instead of the Read's auto-alpha box. Then the annotation tools: backdrops (also usable as bookmarks), sticky notes (Alt+N), unique node names, the Node tab label, and Dots with labels to build clean flows.
 
 ### Key Steps
-[PENDING EXTRACTION]
+1. A production script that "spiders out" (a backdrop says "This is why this is important"): days to render per change, one artist, impossible to divide [frame_000].
+2. The major tenets: Explicit, Premultiplied, Additive, Over; Form follows function [frame_001].
+3. Explicit: "creating a red shape" two ways (a Roto with colour inside, vs a `Constant` masked by a Roto); "adding a solid alpha channel" two ways; "these are the same" [frame_002].
+4. The same idea for alpha: a `Shuffle` adding a solid alpha is visible in the graph, the Read's auto-alpha box is not [frame_003; transcript 3:40].
+5. `Backdrop` properties: `label` ("backdrops work well too for notes - backdrops are bookmarks too"), font size 25, `appearance`, **bookmark** checkbox, `Z Order` [frame_004].
+6. Sticky note ("This is a StickNote Node, we're great to use, alt+N creates a sticky"); node names such as `Face_CC` and `Face_MatchMove` (name tooltip: must start with a letter or underscore, letters/digits/underscores only) [frame_005].
+7. The Node tab `label` field ("I've got a label"); the same tab holds `hide input`, `cached`, `disable`, `dope sheet`, `bookmark`, `postage stamp`, `static frame`, `use lifetime` [frame_006].
+8. Dots (period key) with labels ("dots can have labels too", "another fork", "I really like this method for notating"); the Dot panel has `label`, `font` (size 20) and `hide input` [frame_007].
 
 ### Nodes / Tools / Settings
-[PENDING EXTRACTION]
+- `Backdrop`: label, font size, appearance, **bookmark**, Z Order [frame_004]
+- `StickyNote`: Alt+N [frame_005]
+- Node name rules (unique; letters, digits, underscore) [frame_005]
+- Node tab: label, hide input, cached, disable, dope sheet, bookmark, postage stamp, static frame, use lifetime [frame_006]
+- `Dot` (period key): label, font, hide input [frame_007]
 
 ### Difficulty
-[PENDING EXTRACTION]
+Beginner
 
 ### Foundry App & Version
-[PENDING EXTRACTION]
+Nuke 12.2 (taskbar shows "Nuke 12.2v1").
 
 ### Tags
-[PENDING EXTRACTION]
+compositing, beginner
 
 ---
 
 ## Related Tutorials
-[PENDING EXTRACTION]
+- 10 Ways to Organize Your Nuke Script (`10-ways-to-organize-your-nuke-script.md`): the same tools as a checklist, plus grid snapping, L to line up and / to search.
+- Master Node Organization in Nuke Like a Pro (`master-node-organization-in-nuke-like-a-pro.md`): backdrops and Dots for beginners.

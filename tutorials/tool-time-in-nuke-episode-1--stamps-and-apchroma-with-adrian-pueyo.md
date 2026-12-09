@@ -4,14 +4,15 @@ source: YouTube
 url: https://www.youtube.com/watch?v=K28VNUVseTY
 author: VFXforFilmmakers.com
 ingested: 2026-12-09
-app: "[PENDING]"
-version: "[PENDING]"
-tags: []
-extraction_status: pending
+app: "Nuke"
+version: "not specified (ACES-config session, 2020)"
+tags: [compositing, gizmo, python-scripting, intermediate]
+extraction_status: complete
 frames_dir: tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/
-frame_count: 0
-frame_status: pending-selection
+frame_count: 17
+frame_status: complete
 uncertainty_frames: []
+frame_selection: explicit-timestamps (supplied to select_frames.py; NOT evidence that the frames were read -- see `grounding:`)
 ---
 
 # Tool Time in Nuke: Episode 1- Stamps and Apchroma (With Adrian Pueyo)
@@ -24,12 +25,7 @@ uncertainty_frames: []
 
 ## Raw Data (for Claude Code extraction)
 
-Frames are not captured yet. Read the timestamped transcript below, pick moments
-that actually show a technique/result worth a still (not blind percentages —
-even within a named chapter, verify the real moment against its timestamps), then run:
-  python select_frames.py tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo <ts1> <ts2> ...
-(seconds or mm:ss). This appends a "Captured Frames" section and updates the
-frontmatter before you write the Structured Notes below.
+Frames captured — see "Captured Frames" section below.
 
 
 ### <Untitled Chapter 1> [0:00]
@@ -654,30 +650,73 @@ frontmatter before you write the Structured Notes below.
 
 ---
 
+## Captured Frames
+
+- [7:47] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_000.jpg — lines vs stamps picture
+- [9:35] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_001.jpg — workflow script before
+- [10:48] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_002.jpg — f8 create stamp
+- [11:55] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_003.jpg — title tags dialog
+- [12:10] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_004.jpg — anchor and stamp created
+- [13:35] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_005.jpg — select stamps
+- [14:40] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_006.jpg — stamp selector tags backdrops
+- [15:45] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_007.jpg — selector all popular
+- [17:25] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_008.jpg — advanced anchor hash
+- [18:12] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_009.jpg — copied anchor reconnect
+- [20:10] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_010.jpg — connect to selected
+- [22:50] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_011.jpg — reconnect by title
+- [25:10] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_012.jpg — auto reconnect by title
+- [28:10] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_013.jpg — enter last stamp
+- [30:10] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_014.jpg — apchroma demo tree
+- [33:35] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_015.jpg — apchroma spectrum tab
+- [37:30] tutorials/frames/tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo/frame_016.jpg — apchroma uv noise
+
+---
+
 ## Structured Notes
 
 ### Core Technique
-[PENDING EXTRACTION]
+**Stamps** (Nukepedia tool by Adrian Pueyo and Alexey Kuchinski): every asset gets an **Anchor** (white node) where it lives, and is used anywhere else through **Wired Stamps** (black nodes) whose inputs are hidden and reconnect themselves. F8 creates a stamp from the selection or opens a selector with nothing selected.
 
 ### Summary
-[PENDING EXTRACTION]
+This video demonstrates a technique, as a conversation with the tool's author. Stamps replaces long wires and duplicated Reads: assets (plates, renders, cameras, geometry) are collected at the top of the script, each with an anchor, and stamps of them are placed where needed. Every stamp stores its anchor's hash name, so reconnection is safe; there are reconnect-by-title options for pasted pieces, and an auto-reconnect-by-title switch for templates. Scripts still open and stay connected on machines without Stamps installed; only the advanced reconnection needs the tool. The last 13 minutes cover the author's apChroma gizmo (chromatic aberration with a spectrum, and with a UV input acting as an STMap).
 
 ### Key Steps
-[PENDING EXTRACTION]
+1. The problem: a production comp with all its wires visible, compared with the same comp where connections are hidden behind stamps [frame_000].
+2. Workflow before: the plate Read sits in a backdrop `PLATE SHOT (ACES CONVERTED)` and is wired to several places; a Wired Stamp panel shows the tool's buttons (Anchor: show anchor / zoom anchor; Stamps: zoom next / select similar; Reconnect: this / similar / all; Advanced Reconnection) [frame_001].
+3. **F8 with nothing selected** opens the **Anchor Stamp Selector** (all / popular / by title) [frame_002]. F8 is contextual: with a node selected it creates a stamp, with nothing selected it searches stamps [transcript 10:46].
+4. **Select the Read, F8**: the **New Anchor Stamp** dialog asks for Title (`25MM_BMPCC4K`, taken from the file) and Tags (comma separated, default `2d`) [frame_003].
+5. The anchor is created under the Read in the backdrop `STAMPS DEMO (ASSETS ALL AT TOP)`; a wired stamp's panel shows Title, Tags `2d, plate` and Backdrops `STAMPS DEMO (ASSETS ALL AT TOP)` [frame_004].
+6. Anchor panel (`Anchor_2315c3ad95`): Stamps: new / select / reconnect / zoom next; with the anchor selected, its hidden wires to all its stamps are drawn across the comp [frame_005].
+7. The selector lists anchors **by tag** (`2d`, `plate`) and **by backdrop label** (`STAMPS DEMO (ASSETS ALL AT TOP)`), plus all / popular (sorted by number of stamps) / by title [frame_006, frame_007].
+8. A stamp placed in another backdrop (`PLATE SHOT (ACES CONVERTED)`) replaces the long wire; with nothing selected no lines are drawn [frame_008].
+9. Advanced Reconnection: **By Title** (this / similar / selected) and **By Selection** (this / similar / selected) [frame_009].
+10. Each stamp stores its anchor's real name (`Anchor_2315c3ad95`, a hash) in the `Anchor` field, below it the **auto-reconnect by title** checkbox [frame_010]. The displayed title is not the node name: the hash is the ID, the title is for people [transcript 16:38].
+11. Copy-paste between scripts: a `cam` stamp from a friend's comp (feeding `ScanlineRender2`) does not connect to the local `cam` anchor because the hash differs; **reconnect_by_title** fixes it (tooltip: "use this carefully, and only when the normal reconnection doesn't work") [frame_011].
+12. **auto_reconnect_by_title**: when pasted, the stamp reconnects by title instead of hash. Tooltip: "Should be off by default. Only use this for setting up templates" (e.g. a grain template with `camera` and `plate` stamps) [frame_012].
+13. The selector with several tags (`2d`, `2D`, `Camera`, `cg`, `plate`); popular shows `cam (x3)`; F8 then Enter repeats the last stamp [frame_013; transcript 28:08].
+14. apChroma in a bokeh-kernel tree: crop and grade the plate highlight, add chromatic aberration, alpha from luminance, reformat to 128 (kernel as convolve, 256 max), anamorphic option, one black pixel around the edge to keep the kernel bbox [frame_014].
+15. apChroma **Spectrum** tab defines the colour ramp; a `Roto3` → `Blur9` drives its **mask** input, img from `Premult2` [frame_015].
+16. apChroma as a lens/heat distortion: `Expression1` (UV map) → `Transform4` with `Noise3` as mask → apChroma **uv** input. Settings shown: samples 5, aberration 0.09, compensate 1, monochrome 0, overscan 0, smooth 1, scale 1.04, calculate per-channel alpha on [frame_016].
 
 ### Nodes / Tools / Settings
-[PENDING EXTRACTION]
+- Stamps (Nukepedia, by Adrian Pueyo and Alexey Kuchinski) [transcript 2:11]; hotkey **F8** [frame_002, frame_003]
+- Anchor (white) panel: Title, Tags, Stamps new/select/reconnect/zoom next [frame_005]
+- Wired Stamp (black) panel: Title, Tags, Backdrops, Anchor show/zoom, Stamps zoom next/select similar, Reconnect this/similar/all, Advanced Reconnection By Title / By Selection, Anchor (hash), auto-reconnect by title [frame_004, frame_009, frame_010]
+- Selector: by tag, by backdrop, all, popular, by title [frame_006, frame_013]
+- apChroma: translate, rotate, scale, center, smooth, Create UV Map, samples, aberration, compensate, monochrome, overscan, invert spectrum, calculate per-channel alpha, output distortion matte; inputs img, uv, mask [frame_016]
+- Advice: keep all assets in one place at the top so the next artist changes only that place [transcript 28:22]; scripts still work for people without Stamps installed [transcript 2:34]
 
 ### Difficulty
-[PENDING EXTRACTION]
+Intermediate
 
 ### Foundry App & Version
-[PENDING EXTRACTION]
+Nuke (with the Stamps and apChroma gizmos from Nukepedia). Version not stated; ACES OCIO config on screen.
 
 ### Tags
-[PENDING EXTRACTION]
+compositing, gizmo, python-scripting, intermediate
 
 ---
 
 ## Related Tutorials
-[PENDING EXTRACTION]
+- How to use the Postage Stamp Node in Nuke (`how-to-use-the-postage-stamp-node-in-nuke.md`): the built-in version of the same idea, without anchors or reconnection.
+- 10 Ways to Organize Your Nuke Script (`10-ways-to-organize-your-nuke-script.md`): hidden-input Dots, the simplest variant.

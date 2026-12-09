@@ -4,14 +4,15 @@ source: YouTube
 url: https://www.youtube.com/watch?v=s0rfsSOcd-I
 author: Academy Of Animated Art
 ingested: 2026-12-09
-app: "[PENDING]"
-version: "[PENDING]"
-tags: []
-extraction_status: pending
+app: "Nuke"
+version: "not specified (Nuke 12-era UI)"
+tags: [compositing, beginner]
+extraction_status: complete
 frames_dir: tutorials/frames/how-to-use-the-postage-stamp-node-in-nuke/
-frame_count: 0
-frame_status: pending-selection
+frame_count: 7
+frame_status: complete
 uncertainty_frames: []
+frame_selection: explicit-timestamps (supplied to select_frames.py; NOT evidence that the frames were read -- see `grounding:`)
 ---
 
 # How to use the Postage Stamp Node in Nuke
@@ -24,12 +25,7 @@ uncertainty_frames: []
 
 ## Raw Data (for Claude Code extraction)
 
-Frames are not captured yet. Read the timestamped transcript below, pick moments
-that actually show a technique/result worth a still (not blind percentages —
-even within a named chapter, verify the real moment against its timestamps), then run:
-  python select_frames.py how-to-use-the-postage-stamp-node-in-nuke <ts1> <ts2> ...
-(seconds or mm:ss). This appends a "Captured Frames" section and updates the
-frontmatter before you write the Structured Notes below.
+Frames captured — see "Captured Frames" section below.
 
 
 ### Introduction to stamps [0:00]
@@ -125,30 +121,52 @@ frontmatter before you write the Structured Notes below.
 
 ---
 
+## Captured Frames
+
+- [0:45] tutorials/frames/how-to-use-the-postage-stamp-node-in-nuke/frame_000.jpg — new postagestamp dark
+- [0:58] tutorials/frames/how-to-use-the-postage-stamp-node-in-nuke/frame_001.jpg — stamp connected shows bg
+- [1:06] tutorials/frames/how-to-use-the-postage-stamp-node-in-nuke/frame_002.jpg — hide input ticked
+- [1:21] tutorials/frames/how-to-use-the-postage-stamp-node-in-nuke/frame_003.jpg — label background stamp
+- [1:57] tutorials/frames/how-to-use-the-postage-stamp-node-in-nuke/frame_004.jpg — two stamps done
+- [3:22] tutorials/frames/how-to-use-the-postage-stamp-node-in-nuke/frame_005.jpg — reads at top stamps below
+- [5:05] tutorials/frames/how-to-use-the-postage-stamp-node-in-nuke/frame_006.jpg — passes reused via stamps
+
+---
+
 ## Structured Notes
 
 ### Core Technique
-[PENDING EXTRACTION]
+Reference a Read (or any branch) somewhere else in the script with a `PostageStamp` whose **hide input** is ticked: the stamp carries the image as a thumbnail, its long wire is hidden, and every stamp updates when the one source is changed.
 
 ### Summary
-[PENDING EXTRACTION]
+This video demonstrates a technique. TDU's Jasmine connects a `PostageStamp` to each Read kept in a backdrop, ticks **hide input** (the wire is then only drawn while the stamp is selected), and labels/renames each stamp. The payoff is shown on a production-sized comp: all Reads and render passes live in labelled backdrops at the top, and stamps reuse them throughout the tree, so a new render version is swapped in one place.
 
 ### Key Steps
-[PENDING EXTRACTION]
+1. Two Reads (a background and a character pass) sit in a backdrop labelled `postage` (font 42); Tab → type "pos" → `PostageStamp` [frame_000].
+2. Connect the `PostageStamp` input to the background Read: it shows the Read's picture as a thumbnail and passes the image through; the panel shows `label`, `font`, and the checkboxes `hide input`, `cached`, `postage stamp`, `disable` [frame_001].
+3. Tick **hide input** [frame_002]. The wire is still drawn while the stamp is **selected** (frame_002 and frame_003 show it highlighted) and disappears when it is not: "so we don't see the connection unless it's clicked on" [transcript 1:02].
+4. Rename it for its purpose (the name field is typed as `bg_` → `bg_stamp`) [frame_003].
+5. Same for the character Read: name `character_postage`, label `character`, hide input on. In the graph the unselected `bg_stamp` shows no wire while the selected one does [frame_004].
+6. Production layout: backdrops `characters` (parents, dog, hipster, grandpa, girl), `set` (bg, disco ball, lights) and `passes` hold all Reads at the top; stamps are used below [frame_005].
+7. Passes such as Z or reflections used in several places are each referenced through a stamp; selecting one stamp in `passes` shows its hidden wire running down to where it is used in the `parents` backdrop [frame_006].
 
 ### Nodes / Tools / Settings
-[PENDING EXTRACTION]
+- `PostageStamp` main tab: `label`, `font` (Verdana 11), `hide input`, `cached`, `postage stamp`, `disable` [frame_001, frame_002]
+- Hidden wire drawn only while the node is selected [frame_002, frame_004; transcript 1:02]
+- `Backdrop` label `postage`, font size 42 [frame_000]
+- Naming convention: `bg_stamp`, `character_postage` with label `character` [frame_003, frame_004]
 
 ### Difficulty
-[PENDING EXTRACTION]
+Beginner
 
 ### Foundry App & Version
-[PENDING EXTRACTION]
+Nuke. Version not shown (older dark UI, Nuke 12-era panels).
 
 ### Tags
-[PENDING EXTRACTION]
+compositing, beginner
 
 ---
 
 ## Related Tutorials
-[PENDING EXTRACTION]
+- Tool Time in Nuke: Episode 1 - Stamps and Apchroma (`tool-time-in-nuke-episode-1--stamps-and-apchroma-with-adrian-pueyo.md`): the Stamps tool, an anchor/stamp version of the same idea with reconnect safety.
+- 10 Ways to Organize Your Nuke Script (`10-ways-to-organize-your-nuke-script.md`): the same hidden-input trick on a Dot.
