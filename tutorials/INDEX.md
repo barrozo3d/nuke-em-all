@@ -1665,6 +1665,17 @@ This is the skill's growing knowledge base, covering Nuke, NukeX, Nuke Studio, M
 - **Summary:** Full deep CG workflow (Houdini ocean shot): per element, 2D rebuild, copy alpha, premult, precomp, DeepRecolor onto the deep EXR, DeepMerge in depth order. Remove crypto, Constant via DeepFromImage as the background, fog cards held out with DeepMerge + DeepBlur, DeepCrop and PxF_DeepDefocus.
 - **File:** tutorials/intro-to-deep-compositing---full-cg-deep-workflow-in-nuke-nuke-compositing-deep-.md
 
+
+### How to use the Postage Stamp Node in Nuke
+- **Source:** YouTube
+- **URL:** https://www.youtube.com/watch?v=s0rfsSOcd-I
+- **Author:** Academy Of Animated Art
+- **App:** [PENDING]
+- **Version:** [PENDING]
+- **Tags:** [PENDING]
+- **Summary:** [PENDING EXTRACTION]
+- **File:** tutorials/how-to-use-the-postage-stamp-node-in-nuke.md
+
 ---
 
 ## Tag Reference
